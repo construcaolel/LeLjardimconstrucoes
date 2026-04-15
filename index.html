@@ -1,0 +1,407 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L L Jardim Construções</title>
+    <meta name="description" content="Especialistas em construção de edifícios desde 2014. Qualidade, segurança e inovação para sua obra.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#4f46e5', // Indigo
+                            DEFAULT: '#4338ca', // Indigo darker
+                            dark: '#3730a3',
+                            accent: '#f59e0b', // Amber for hard hats/construction vibe
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(17, 24, 39, 0.75), rgba(17, 24, 39, 0.75)), url('https://images.unsplash.com/photo-1541888086903-ee32876077be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50">
+
+    <!-- Navegação -->
+    <header class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-sm shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-brand-accent rounded flex items-center justify-center text-white font-bold text-xl">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-gray-900">L L Jardim<span class="text-brand-accent">.</span></span>
+                </div>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-brand-accent font-medium transition-colors">Início</a>
+                    <a href="#sobre" class="text-gray-700 hover:text-brand-accent font-medium transition-colors">Sobre Nós</a>
+                    <a href="#servicos" class="text-gray-700 hover:text-brand-accent font-medium transition-colors">Serviços</a>
+                    <a href="#obras" class="text-gray-700 hover:text-brand-accent font-medium transition-colors">Obras</a>
+                    <a href="#contato" class="text-gray-700 hover:text-brand-accent font-medium transition-colors">Contato</a>
+                </nav>
+
+                <!-- Botão Orçamento Desktop -->
+                <div class="hidden md:flex">
+                    <a href="#contato" class="bg-brand hover:bg-brand-dark text-white px-6 py-2.5 rounded-md font-semibold transition-colors shadow-md">
+                        Solicitar Orçamento
+                    </a>
+                </div>
+
+                <!-- Menu Mobile Botão -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-brand focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full left-0">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#inicio" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-brand transition-colors">Início</a>
+                <a href="#sobre" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-brand transition-colors">Sobre Nós</a>
+                <a href="#servicos" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-brand transition-colors">Serviços</a>
+                <a href="#obras" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-brand transition-colors">Obras</a>
+                <a href="#contato" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-brand transition-colors">Contato</a>
+                <a href="#contato" class="block mt-4 w-full text-center bg-brand text-white px-5 py-3 rounded-md font-semibold shadow-md">Solicitar Orçamento</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg h-screen flex items-center relative pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center md:text-left">
+            <span class="inline-block py-1 px-3 rounded-full bg-brand-accent/20 text-brand-accent font-semibold text-sm mb-4 border border-brand-accent/30 backdrop-blur-sm">
+                Construção de Edifícios
+            </span>
+            <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-tight mb-6 max-w-4xl">
+                Construindo o seu futuro com <span class="text-brand-accent">excelência</span> e <span class="text-brand-accent">solidez</span>.
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto md:mx-0">
+                Desde 2014 entregando obras de alta qualidade. Somos especialistas em edifícios residenciais e comerciais, garantindo segurança e cumprimento de prazos.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                <a href="#contato" class="bg-brand-accent hover:bg-yellow-600 text-gray-900 px-8 py-4 rounded-md font-bold text-lg transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Fale com um Especialista
+                </a>
+                <a href="#obras" class="bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm border border-white/30 px-8 py-4 rounded-md font-semibold text-lg transition-all shadow-lg">
+                    Conhecer Nossas Obras
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Equipe de Construção" class="rounded-lg shadow-xl z-10 relative">
+                    <div class="absolute -bottom-6 -right-6 bg-brand text-white p-8 rounded-lg shadow-xl hidden lg:block z-20">
+                        <div class="text-4xl font-bold mb-1">+10</div>
+                        <div class="text-sm uppercase tracking-wider font-semibold opacity-90">Anos de<br>Experiência</div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-brand font-bold uppercase tracking-wider mb-2">Sobre Nós</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Tradição e Inovação na Construção Civil</h3>
+                    <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                        Fundada em fevereiro de 2014, a <strong>L L Jardim Construções Ltda</strong> nasceu com o propósito de transformar projetos em realidade estrutural. Com um corpo técnico altamente qualificado, atuamos ativamente no setor de construção de edifícios.
+                    </p>
+                    <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                        Nossa trajetória é marcada pelo rigor técnico, respeito às normas de segurança e foco total na satisfação dos nossos clientes, sejam eles investidores, empresas ou famílias realizando um sonho.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0 text-brand">
+                                <i class="fa-solid fa-helmet-safety text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Segurança</h4>
+                                <p class="text-sm text-gray-500">Rigor em normas técnicas</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0 text-brand">
+                                <i class="fa-solid fa-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Pontualidade</h4>
+                                <p class="text-sm text-gray-500">Entrega no prazo certo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand font-bold uppercase tracking-wider mb-2">Nossas Especialidades</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Serviços Especializados em Construção</h3>
+                <p class="text-gray-600 text-lg">Nosso CNAE principal (4120-4/00) reflete nossa maior força: a construção de edifícios de todos os portes com padrão de qualidade superior.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Serviço 1 -->
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-8 border border-gray-100 group">
+                    <div class="w-16 h-16 rounded-lg bg-brand/10 text-brand flex items-center justify-center text-3xl mb-6 group-hover:bg-brand group-hover:text-white transition-colors">
+                        <i class="fa-regular fa-building"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Edifícios Comerciais</h4>
+                    <p class="text-gray-600 mb-4">Construção de prédios comerciais, lajes corporativas e centros empresariais modernos, focados em funcionalidade e design.</p>
+                </div>
+
+                <!-- Serviço 2 -->
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-8 border border-gray-100 group">
+                    <div class="w-16 h-16 rounded-lg bg-brand/10 text-brand flex items-center justify-center text-3xl mb-6 group-hover:bg-brand group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-house-chimney"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Edifícios Residenciais</h4>
+                    <p class="text-gray-600 mb-4">Do projeto à entrega das chaves. Construímos condomínios e prédios residenciais com alto padrão de acabamento e conforto.</p>
+                </div>
+
+                <!-- Serviço 3 -->
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-8 border border-gray-100 group">
+                    <div class="w-16 h-16 rounded-lg bg-brand/10 text-brand flex items-center justify-center text-3xl mb-6 group-hover:bg-brand group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Gerenciamento de Obras</h4>
+                    <p class="text-gray-600 mb-4">Planejamento, acompanhamento técnico, gestão de materiais e equipes para garantir que sua obra saia exatamente como o planejado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Obras / Portfólio (Mockup) -->
+    <section id="obras" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="max-w-2xl">
+                    <h2 class="text-brand font-bold uppercase tracking-wider mb-2">Portfólio</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-900">Projetos em Destaque</h3>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Obra 1 -->
+                <div class="group relative overflow-hidden rounded-lg shadow-md cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Edifício Comercial" class="w-full h-72 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-brand-accent font-semibold text-sm mb-1">Comercial</span>
+                        <h4 class="text-white text-xl font-bold">Edifício Corporate Jardim</h4>
+                    </div>
+                </div>
+
+                <!-- Obra 2 -->
+                <div class="group relative overflow-hidden rounded-lg shadow-md cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Residencial Alto Padrão" class="w-full h-72 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-brand-accent font-semibold text-sm mb-1">Residencial</span>
+                        <h4 class="text-white text-xl font-bold">Residencial Vista Linda</h4>
+                    </div>
+                </div>
+
+                <!-- Obra 3 -->
+                <div class="group relative overflow-hidden rounded-lg shadow-md cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fase de Estrutura" class="w-full h-72 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-brand-accent font-semibold text-sm mb-1">Em Andamento</span>
+                        <h4 class="text-white text-xl font-bold">Torre Norte - Fundações</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="py-20 bg-gray-900 text-white relative">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <!-- Info -->
+                <div>
+                    <h2 class="text-brand-accent font-bold uppercase tracking-wider mb-2">Fale Conosco</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold mb-6">Pronto para iniciar seu projeto?</h3>
+                    <p class="text-gray-400 mb-10 text-lg">Entre em contato com a equipe da L L Jardim Construções. Estamos à disposição para entender suas necessidades e apresentar a melhor solução técnica e financeira.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-location-dot text-brand-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Endereço</h4>
+                                <p class="text-gray-400">Rua Exemplo da Construção, 123<br>São Paulo, SP - CEP 00000-000</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-phone text-brand-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Telefone</h4>
+                                <p class="text-gray-400">(11) 99999-9999<br>(11) 3333-3333</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-envelope text-brand-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">E-mail</h4>
+                                <p class="text-gray-400">contato@lljardimconstrucoes.com.br</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário -->
+                <div class="bg-white rounded-xl p-8 shadow-2xl">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Solicite um Orçamento</h3>
+                    <form onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nome Completo</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-colors text-gray-800" placeholder="Seu nome">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+                                <input type="email" required class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-colors text-gray-800" placeholder="seu@email.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Telefone / WhatsApp</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-colors text-gray-800" placeholder="(00) 00000-0000">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Assunto / Tipo de Obra</label>
+                            <select class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-colors text-gray-800 bg-white">
+                                <option>Construção Residencial</option>
+                                <option>Construção Comercial</option>
+                                <option>Reforma / Retrofit</option>
+                                <option>Outros</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Mensagem</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-colors text-gray-800" placeholder="Descreva os detalhes do seu projeto..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-4 rounded-md transition-colors shadow-md text-lg">
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-brand-accent rounded flex items-center justify-center text-white font-bold">
+                            <i class="fa-solid fa-building text-sm"></i>
+                        </div>
+                        <span class="font-bold text-xl tracking-tight text-white">L L Jardim.</span>
+                    </div>
+                    <p class="text-sm">Especialistas em construção civil. Construindo o futuro com segurança, pontualidade e excelência técnica.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#inicio" class="hover:text-brand-accent transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="hover:text-brand-accent transition-colors">Sobre Nós</a></li>
+                        <li><a href="#servicos" class="hover:text-brand-accent transition-colors">Nossos Serviços</a></li>
+                        <li><a href="#obras" class="hover:text-brand-accent transition-colors">Portfólio de Obras</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Dados da Empresa</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><strong>Razão Social:</strong> L L JARDIM CONSTRUCOES LTDA</li>
+                        <li><strong>CNPJ:</strong> 19.759.838/0001-91</li>
+                        <li><strong>Abertura:</strong> 20/02/2014</li>
+                        <li><strong>CNAE Principal:</strong> 4120-4/00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm">&copy; 2026 L L Jardim Construções Ltda. Todos os direitos reservados.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts para interatividade simples -->
+    <script>
+        // Menu Mobile Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Fechar menu mobile ao clicar num link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Efeito de sombra no Header ao rolar a página
+        const header = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
+
+```
